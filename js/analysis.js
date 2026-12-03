@@ -93,3 +93,16 @@ for (const [courseCode, list] of Object.entries(groups)) {
  
 const courses = [...new Set(sampleData.map(r => r.course))];
 show("Q4 unique courses", courses);
+
+
+// ---------- Challenges ----------
+// R1. Total marks obtained in all Lab records.
+//R1 — Total marks obtained in Lab records: 29
+
+// R2. Labels of Midterm records with 60% or more, highest percentage first,
+//R2 — Midterms with 60% or more, highest first: IT331 Midterm 100%MTH101 Midterm 60%
+//     in the form "CIT331 Midterm 80%".
+// R3. Average percentage of all Quiz records, rounded.
+//R3 — Average percentage of Quiz records, rounded: 98%
+// R4. The id of the record with the lowest percentage.
+//R4 — ID of the record with the lowest percentage: 7 (CSC210 Lab, 45%)
