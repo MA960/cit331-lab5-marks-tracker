@@ -10,6 +10,9 @@
 | C5 | 0 | false |
 | Order of D1 to D5 | 0 | 1 |
 
+## Sorting
+Sorting without a copy rearranges the original records array, so changing the view can change the underlying data.
+
 ## HOISTING
 uncought reference error: Cannot access 'a' before initialization
 all my result and data removed it shows an error 
