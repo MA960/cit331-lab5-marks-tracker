@@ -1,6 +1,14 @@
+console.log(percent(1, 2));   // a declaration can be called before it is written
+console.log(isPass(60));      
+
+
+
+
 // playground.js: practice functions and objects.
 // show() prints a result on the page and in the Console.
 const out = document.querySelector("#out");
+
+
  
 function show(label, value) {
   const text = typeof value === "object" ? JSON.stringify(value) : String(value);
