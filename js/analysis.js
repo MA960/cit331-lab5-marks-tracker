@@ -106,3 +106,4 @@ show("Q4 unique courses", courses);
 //R3 — Average percentage of Quiz records, rounded: 98%
 // R4. The id of the record with the lowest percentage.
 //R4 — ID of the record with the lowest percentage: 7 (CSC210 Lab, 45%)
+//end of answers formatting isnt a sgood as it should be though 
