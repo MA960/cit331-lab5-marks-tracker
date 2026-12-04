@@ -21,8 +21,10 @@ function loadRecords() {
 function saveRecords(list) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    return true;
   } catch (error) {
     console.error("Could not save:", error.message);
+    return false;
   }
 }
 

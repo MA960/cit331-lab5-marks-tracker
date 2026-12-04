@@ -4,7 +4,7 @@ const emptyMessage = document.querySelector("#empty-message");
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
  
-let records = [...sampleData];          // a copy, so sampleData never changes
+let records = loadRecords() ?? [...sampleData]; // saved records, or a copy of the sample
 const view = { course: "all", sort: "newest" };
 
 
@@ -153,13 +153,67 @@ form.addEventListener("submit", (event) => {
     date: data.date,
   });
  
+  const saved = saveRecords(records);
   form.reset();
-  formMessage.textContent = "Record added.";
+  formMessage.textContent = saved
+    ? "Record added."
+    : "Record added, but could not be saved in this browser.";
   render();
 });
 
  
 // ===== TASK 6: storage and data tools go below this line =====
- 
+
+// ---------- Remove, clear, export and import ----------
+body.addEventListener("click", (event) => {
+  const button = event.target.closest(".remove");
+  if (!button) return;
+  const id = Number(button.dataset.id);
+  records = records.filter(r => r.id !== id);
+  const saved = saveRecords(records);
+  render();
+  if (!saved) dataMessage.textContent = "Record removed, but could not be saved in this browser.";
+});
+
+const jsonBox = document.querySelector("#json-box");
+const dataMessage = document.querySelector("#data-message");
+
+document.querySelector("#export-json").addEventListener("click", () => {
+  jsonBox.value = JSON.stringify(records, null, 2);
+  dataMessage.textContent = `Exported ${records.length} records.`;
+});
+
+document.querySelector("#import-json").addEventListener("click", () => {
+  const result = parseImport(jsonBox.value);
+  if (!result.ok) {
+    dataMessage.textContent = result.message;
+    return;
+  }
+  records = result.records;
+  const saved = saveRecords(records);
+  render();
+  dataMessage.textContent = saved
+    ? result.message
+    : "Records imported, but could not be saved in this browser.";
+});
+
+document.querySelector("#reset-sample").addEventListener("click", () => {
+  records = [...sampleData];
+  const saved = saveRecords(records);
+  render();
+  dataMessage.textContent = saved
+    ? "Sample data loaded."
+    : "Sample data loaded, but could not be saved in this browser.";
+});
+
+document.querySelector("#clear-all").addEventListener("click", () => {
+  if (!confirm("Delete all records?")) return;
+  records = [];
+  const saved = saveRecords(records);
+  render();
+  dataMessage.textContent = saved
+    ? "All records deleted."
+    : "All records deleted, but could not be saved in this browser.";
+});
  
 render();
